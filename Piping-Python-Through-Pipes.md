@@ -1,5 +1,9 @@
 #### ls | pyp "p.replace('maybe','yes') | pp.sort() | pp[1:3] |p , p , p.strip('abc') | whitespace | p[3], 'no' | p.upper()
 
+[pyp tutorial](https://www.youtube.com/watch?v=eWtVWF0JSJA)
+
+[pycon talk](https://www.youtube.com/watch?v=3UHE-zD1r_M)
+
 
 Pyp is a linux command line text manipulation tool similar to awk or sed, but which uses standard python string and list methods as well as custom functions evolved to generate fast results in an intense production environment. Pyed Pyper was developed at Sony Pictures Imageworks to facilitate the construction of complex image manipulation "one-liner" commands and was used for visual effects work on Spiderverse, The Meg, and the Mitchell Vs The Machines.
 
