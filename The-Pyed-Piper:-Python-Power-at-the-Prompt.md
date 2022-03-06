@@ -1,15 +1,15 @@
-
+# PIPER MEDIA
 
 ![pyp logo](https://opensource.imageworks.com/images/large/pyp.jpg)
 
-[YouTube pyp tutorial from Sony Imageworks](https://www.youtube.com/watch?v=eWtVWF0JSJA)
+* [YouTube pyp tutorial from Sony Imageworks](https://www.youtube.com/watch?v=eWtVWF0JSJA)
 
 
-[2012 "Pyed Piper" Pycon talk that preceded HBO's premiere of "Silicon Valley" which featured "pied piper" technology](https://www.youtube.com/watch?v=3UHE-zD1r_M)
+* [2012 "Pyed Piper" Pycon talk that preceded HBO's premiere of "Silicon Valley" which featured "pied piper" technology](https://www.youtube.com/watch?v=3UHE-zD1r_M)
 
+# Piping Python Through Pipes
 
-
-     Pyp is a linux command line text manipulation tool similar to awk or sed, but which uses standard python string and list methods as well as custom functions evolved to generate fast results in an intense production environment.Pyed Pyper was developed at Sony Pictures Imageworks to facilitate the construction of complex image manipulation "one-liner" commands and has been used for visual effects work on Spiderverse, The Meg, and the Mitchell Vs The Machines.  Although originally released in 2012 with the technical needs of Visual Effects in mind, pyp has been used successfully in a wide range of fields where a quick, ad hoc programming environment is needed including particle physics, bioninformatics and espionage.
+Pyp is a linux command line text manipulation tool similar to awk or sed, but which uses standard python string and list methods as well as custom functions evolved to generate fast results in an intense production environment.Pyed Pyper was developed at Sony Pictures Imageworks to facilitate the construction of complex image manipulation "one-liner" commands and has been used for visual effects work on Spiderverse, The Meg, and the Mitchell Vs The Machines.  Although originally released in 2012 with the technical needs of Visual Effects in mind, pyp has been used successfully in a wide range of fields where a quick, ad hoc programming environment is needed including particle physics, bioninformatics and espionage.
 
    Text parsing and manipulations techniques in formal programming settings have made incredible strides since the 1970s and 1980s, but unfortunately this hasn't been reflected when directly interacting with UNIX terminal, which still reigns supreme in many technical settings.  Pyp aims fill this gap by consolidating the plethora of powerful but painfully idiosyncratic "classic" commands (awk, sed, grep, tr, perl -p, etc) into rational and human readable python based statements.  Because of this, pyp has appeared on the sylibi of major educational institutions such as Stanford as a modern altherntive to legacy techniques.
 
