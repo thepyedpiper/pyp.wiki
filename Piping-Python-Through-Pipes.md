@@ -3,7 +3,8 @@
 ![pyp logo](https://opensource.imageworks.com/images/large/pyp.jpg)
 
 
-[
+2012 "Pyed Piper" Pycon talk that preceded HBO's premiere of "Silicon Valley" which featured "pied piper" technology](https://www.youtube.com/watch?v=3UHE-zD1r_M)
+
 
     Pyp is a linux command line text manipulation tool similar to awk or sed, but which uses standard python string and list methods as well as custom functions evolved to generate fast results in an intense production environment. Pyed Pyper was developed at Sony Pictures Imageworks to facilitate the construction of complex image manipulation "one-liner" commands and has been used for visual effects work on Spiderverse, The Meg, and the Mitchell Vs The Machines.  Although originally released in 2012 with the technical needs of Visual Effects in mind, pyp has been used successfully in a wide range of fields where a quick, ad hoc programming environment is needed including particle physics, bioninformatics and espionage.
 
