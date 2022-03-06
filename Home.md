@@ -18,9 +18,9 @@ Pyp is a linux command line text manipulation tool similar to awk or sed, but wh
 
 At it's core, pyp's function can be reduced to three basic principles:
 
-* the variable p represesnts every line of the input as a python string object: `p.split(':') # splits each line on `:` `
-* the variable pp represents entire input as a python list object: `pp.sort() # sorts the entire input` 
-* the results of either of these be internally piped `"|"` to another pyp command
+* the variable p represesnts every line of the input as a python string object: `p.split(':')`
+* the variable pp represents entire input as a python list object: `pp.sort()` 
+* the results of either of these be internally piped `"|"` to another pyp command `pp.sort()|p.split(':')`
 
 Because pyp employs it's own internal piping syntax (`"|"`) similar to unix pipes, complex operations can be proceduralized by feeding the output of one python command to the input of the next. This greatly simplifies the generation and troubleshooting of multistep operations without the use of temporary variables or nested parentheses. 
 
