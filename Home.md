@@ -22,9 +22,18 @@ At it's core, pyp's function can be reduced to three basic principles:
 * the variable pp represents entire input as a python list object: `pp.sort()` 
 * the results of either of these be internally piped `"|"` to another pyp command `pp.sort()|p.split(':')`
 
+These three principles are just the basic pyp underpinnings: they allow you to use every python string and list function natively while mainting the classic UNIX pipe workflow.  Pyp also overloads numerous new list and string functions that replicate almost all legacy UNIX commands.  For example `p.keep()` works just like grep while `pp.uniq()` works just like `sort -u.` 
+
 Because pyp employs it's own internal piping syntax (`"|"`) similar to unix pipes, complex operations can be proceduralized by feeding the output of one python command to the input of the next. This greatly simplifies the generation and troubleshooting of multistep operations without the use of temporary variables or nested parentheses. In practice, the ability to easily construct complicated command sequences can largely replace "for each" loops on the command line, thus significantly speeding up work-flow using standard unix command recycling.
 
-pyp output has been optimized for typical production scenarios. For example, if text is broken up into an array using the `split()` method, the output will be automatically numbered by field making selecting a particular field trivial. 
+
+
+pyp output has been optimized for typical production scenarios. For example, if text is broken up into an array using the `split()` method, the output will be automatically numbered by field making selecting a particular field trivial.
+
+`ls random_frame.jpg | pyp "p.split('.')`
+
+`[[0]random_frame[1]jpg]` 
+ 
 
 Numerous other conveniences have been included, such as an accessible history of all inter-pipe sub-results, an ability to perform mathematical operations, and a complement of variables based on common metacharcter `split/join` operations.
 
