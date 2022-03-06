@@ -2,65 +2,28 @@
 ![pyp logo](https://opensource.imageworks.com/images/large/pyp.jpg)
 
 
-[pyp tutorial](https://www.youtube.com/watch?v=eWtVWF0JSJA)
+[YouTube pyp tutorial](https://www.youtube.com/watch?v=eWtVWF0JSJA)
 
-[pycon talk](https://www.youtube.com/watch?v=3UHE-zD1r_M)
+[2012 pycon talk that immediately preceded HBO's premiere of "Silicon Valley"](https://www.youtube.com/watch?v=3UHE-zD1r_M)
 
 
-Pyp is a linux command line text manipulation tool similar to awk or sed, but which uses standard python string and list methods as well as custom functions evolved to generate fast results in an intense production environment. Pyed Pyper was developed at Sony Pictures Imageworks to facilitate the construction of complex image manipulation "one-liner" commands and was used for visual effects work on Spiderverse, The Meg, and the Mitchell Vs The Machines.
+Pyp is a linux command line text manipulation tool similar to awk or sed, but which uses standard python string and list methods as well as custom functions evolved to generate fast results in an intense production environment. Pyed Pyper was developed at Sony Pictures Imageworks to facilitate the construction of complex image manipulation "one-liner" commands and has been used for visual effects work on Spiderverse, The Meg, and the Mitchell Vs The Machines.
 
-Because pyp employs it's own internal piping syntax ("|") similar to unix pipes, complex operations can be proceduralized by feeding the output of one python command to the input of the next. This greatly simplifies the generation and troubleshooting of multistep operations without the use of temporary variables or nested parentheses. The variable "p" represents each line as a string, while "pp" is entire input as python list: \> ls | pyp "p[0] | pp.sort() | p + ' first letter, sorted!'" #gives sorted list of first letters of every line
+Although originally released in 2012 with the technical needs of Visual Effects in mind, pyp has been used successfully in a wide range of fields where a quick, ad hoc programming environment is needed including particle physics, bioninformatics and espionage.   Text parsing and manipulations techniques in formal programming settings have made incredible strides since the 1970s and 1980s, but unfortunately this hasn't been reflected when directly interacting with UNIX terminal, which still reigns supreme in many technical settings.  Pyp aims fill this gap by consolidating the plethora of powerful but painfully idiosyncratic "classic" commands (awk, sed, grep, tr, perl -p, etc) into rational and human readable python based statements.  Because of this, pyp has appeared on the sylibi of major educational institutions such as Stanford as a modern altherntive to legacy techniques.
+
+At it's core, pyp's function can be reduced to three basic principles:
+
+* the variable p represesnts every line of the input as a python string object eg p.split() will split the incoming data line on white space
+* the variable pp represents entire input as a python list object   eg pp.sort() will sort the entire input 
+* the results of either of these can be further manipulated using internal pipes "|" to another pyp command
+
+Because pyp employs it's own internal piping syntax ("|") similar to unix pipes, complex operations can be proceduralized by feeding the output of one python command to the input of the next. This greatly simplifies the generation and troubleshooting of multistep operations without the use of temporary variables or nested parentheses. 
 
 In practice, the ability to easily construct complicated command sequences can largely replace "for each" loops on the command line, thus significantly speeding up work-flow using standard unix command recycling.
 
 pyp output has been optimized for typical production scenarios. For example, if text is broken up into an array using the "split()" method, the output will be automatically numbered by field making selecting a particular field trivial. Numerous other conveniences have been included, such as an accessible history of all inter-pipe sub-results, an ability to perform mathematical operations, and a complement of variables based on common metacharcter split/join operations.
 
 For power users, commands can be easily saved and recalled from disk as macros, providing an alternative to quick and dirty scripting. For the truly advanced user, additional methods can be added to the pyp class via a config file, allowing tight integration with larger facilities data structures or custom toolsets.
-
-
-Thank you to code guru Max Smythe who has added these REGEX functions. Let's face it, sometimes a good REGEX is a great quick and dirty solution, and Max has brought us these straightforward and pythonic functions to get the job done! These changes can be found in the pyp_beta, available here. Let us know if you find any issues... p.rekill(RE1,RE2...) removes matches of specified regexes p.rereplace(re, str) replaces all matches of regex with str p.refindall(re) returns a list of all matches of regex Max also added the ability to kill colored output for you purists out there.
-
-
-
-
-pyp includes can perform basic statistics using pp.stats(), allowing pyp to be used to quickly analyse any numeric sequence on the linux command line. Common attributes, such as MAX, MIX, STD-DEV, and MEAN (average) are computed for the entire input, and then "stamped" onto every line in the form of a python dictionary for further analysis. For example, consider the analysis of the following data set: [1,5,10] \>printf "1\n5\n10" | pyp_beta "pp.stats()" [0]{max: 10.0,
-mean: 5.33333333333,
-min: 1.0,
-n: 3,
-original: 1.0,
-stddev: 3.68178700573,
-sum: 16.0}
-[1]{max: 10.0, mean: 5.33333333333,
-min: 1.0,
-n: 3,
-original: 5.0,
-stddev: 3.68178700573,
-sum: 16.0}
-[2]{max: 10.0, mean: 5.33333333333,
-min: 1.0,
-n: 3,
-original: 10.0,
-stddev: 3.68178700573,
-sum: 16.0}
-
-Individual items are easily recalled using standard python dictionary notation. So, to divide the original value of each line by the max value of the entire inputs, just use this: ``` > printf "1\n5\n10" | pyp_beta "pp.stats() | p['original'] / p['max']"
-0.1
-0.5 1.0
-
-``` Here p represents the dictionary produced from the previous operation, pp.stats(), similar to other pyp manipulations.
-
-Basic Match functions can be performed using the math module:
-
-/>printf "1\n5\n10" | pyp_beta "p | float(p) | math.log(p)"
-0.0
-1.60943791243 2.30258509299
-
-Please note, you must recast any strings to float before using the math module, but this isn't necessary when using pp.stats()
-
-This release also incorporates several bug fixes.
-
-pyp keeps all previous subresults with the history or h variable.  You can access any previous subresult simply by using the h variable.  For example, h[0] is the inintial input, while h[3] is the fourth subresult.
-Download the beta here
 
 
 
