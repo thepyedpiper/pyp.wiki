@@ -4,16 +4,17 @@
 
 [YouTube pyp tutorial](https://www.youtube.com/watch?v=eWtVWF0JSJA)
 
-[2012 pycon talk that immediately preceded HBO's premiere of "Silicon Valley"](https://www.youtube.com/watch?v=3UHE-zD1r_M)
+[2012 "Pyed Piper" Pycon talk that immediately preceded HBO's premiere of "Silicon Valley" which featured "pied piper" technology](https://www.youtube.com/watch?v=3UHE-zD1r_M)
 
 
-Pyp is a linux command line text manipulation tool similar to awk or sed, but which uses standard python string and list methods as well as custom functions evolved to generate fast results in an intense production environment. Pyed Pyper was developed at Sony Pictures Imageworks to facilitate the construction of complex image manipulation "one-liner" commands and has been used for visual effects work on Spiderverse, The Meg, and the Mitchell Vs The Machines.
+    Pyp is a linux command line text manipulation tool similar to awk or sed, but which uses standard python string and list methods as well as custom functions evolved to generate fast results in an intense production environment. Pyed Pyper was developed at Sony Pictures Imageworks to facilitate the construction of complex image manipulation "one-liner" commands and has been used for visual effects work on Spiderverse, The Meg, and the Mitchell Vs The Machines.  Although originally released in 2012 with the technical needs of Visual Effects in mind, pyp has been used successfully in a wide range of fields where a quick, ad hoc programming environment is needed including particle physics, bioninformatics and espionage.
 
-Although originally released in 2012 with the technical needs of Visual Effects in mind, pyp has been used successfully in a wide range of fields where a quick, ad hoc programming environment is needed including particle physics, bioninformatics and espionage.   Text parsing and manipulations techniques in formal programming settings have made incredible strides since the 1970s and 1980s, but unfortunately this hasn't been reflected when directly interacting with UNIX terminal, which still reigns supreme in many technical settings.  Pyp aims fill this gap by consolidating the plethora of powerful but painfully idiosyncratic "classic" commands (awk, sed, grep, tr, perl -p, etc) into rational and human readable python based statements.  Because of this, pyp has appeared on the sylibi of major educational institutions such as Stanford as a modern altherntive to legacy techniques.
+   Text parsing and manipulations techniques in formal programming settings have made incredible strides since the 1970s and 1980s, but unfortunately this hasn't been reflected when directly interacting with UNIX terminal, which still reigns supreme in many technical settings.  Pyp aims fill this gap by consolidating the plethora of powerful but painfully idiosyncratic "classic" commands (awk, sed, grep, tr, perl -p, etc) into rational and human readable python based statements.  Because of this, pyp has appeared on the sylibi of major educational institutions such as Stanford as a modern altherntive to legacy techniques.
 
 At it's core, pyp's function can be reduced to three basic principles:
 
-* the variable p represesnts every line of the input as a python string object eg p.split() will split the incoming data line on white space
+* the variable p represesnts every line of the input as a python string object 
+** eg p.split() will split the incoming data line on white space
 * the variable pp represents entire input as a python list object   eg pp.sort() will sort the entire input 
 * the results of either of these can be further manipulated using internal pipes "|" to another pyp command
 
