@@ -1,4 +1,4 @@
-# Piper Media
+# Piper in the Media
 
 ![pyp logo](https://opensource.imageworks.com/images/large/pyp.jpg)
 
@@ -6,6 +6,8 @@
 
 
 * [2012 "Pyed Piper" Pycon talk that eerily preceded HBO's premiere of "Silicon Valley" which featured "Pied Piper" tech](https://www.youtube.com/watch?v=3UHE-zD1r_M)
+
+[Original Sony pyp press release](https://www.sony.com/content/sony/en/en_us/SCA/company-news/press-releases/sony-pictures-digital-network/2011/sony-pictures-imageworks-siggraph-2011.html)
 
 # Piping Python Through Pipes
 `ls | pyp "p.replace('maybe','yes') | pp.sort() | pp[1:3] |p , p , p.strip('abc') | whitespace | p[3], 'no' | p.upper() "`
