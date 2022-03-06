@@ -1,6 +1,8 @@
-[YouTube pyp tutorial from Sony Imageworks](https://www.youtube.com/watch?v=eWtVWF0JSJA)
+
 
 ![pyp logo](https://opensource.imageworks.com/images/large/pyp.jpg)
+
+[YouTube pyp tutorial from Sony Imageworks](https://www.youtube.com/watch?v=eWtVWF0JSJA)
 
 
 [2012 "Pyed Piper" Pycon talk that preceded HBO's premiere of "Silicon Valley" which featured "pied piper" technology](https://www.youtube.com/watch?v=3UHE-zD1r_M)
@@ -13,9 +15,9 @@
 
 At it's core, pyp's function can be reduced to three basic principles:
 
-* the variable p represesnts every line of the input as a python string object 
-* the variable pp represents entire input as a python list object   eg pp.sort() will sort the entire input 
-* the results of either of these can be further manipulated using internal pipes "|" to another pyp command
+* the variable p represesnts every line of the input as a python string object: p.split() # splits line on whitespace
+* the variable pp represents entire input as a python list object: `pp.sort() # will sort the entire input` 
+* the results of either of these can be further manipulated using internal pipes `"|"` to another pyp command
 
 Because pyp employs it's own internal piping syntax ("|") similar to unix pipes, complex operations can be proceduralized by feeding the output of one python command to the input of the next. This greatly simplifies the generation and troubleshooting of multistep operations without the use of temporary variables or nested parentheses. 
 
