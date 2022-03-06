@@ -14,7 +14,6 @@
 At it's core, pyp's function can be reduced to three basic principles:
 
 * the variable p represesnts every line of the input as a python string object 
-** eg p.split() will split the incoming data line on white space
 * the variable pp represents entire input as a python list object   eg pp.sort() will sort the entire input 
 * the results of either of these can be further manipulated using internal pipes "|" to another pyp command
 
