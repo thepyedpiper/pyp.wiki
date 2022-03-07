@@ -218,8 +218,6 @@ Also, there are a few useful python math functions that work on lists of integer
 
 `whitespace[-1] | int(p) | sum(pp)`
 
-
-
 If you need to generate output from pyp with no input, use `--blank_inputs`. This is useful for generating text based on line number using the '`n`' variable.
 
 ## MACRO USAGE
@@ -334,8 +332,8 @@ pyed pyper relies on overloading the standard python string and list objects wit
 There are example functions for string, list, powerpipe, and generic methods. to get you started. When pyp runs, it looks for this text file and automatically loads any found functions, overloading them into the appropriate objects. You can then using your custom methods just like any other pyp function.
 
 SIMPLE EXAMPLES:
-`pyp "'foo ' + p"  ==> "foo" + current line`
-`pyp "p.replace('x','y') | p + o" ==> current line w/replacement + original line `
-`pyp "p.split(':')[0]" ==> first field of string split on ':'`
-`pyp "slash[1:3]" ==> array of fields 1 and 2 of string split on '/'`
-`pyp "s[1:3]|s"  ==> string of above joined with '/'`
+* `pyp "'foo ' + p"  ==> "foo" + current line`
+* `pyp "p.replace('x','y') | p + o" ==> current line w/replacement + original line `
+* `pyp "p.split(':')[0]" ==> first field of string split on ':'`
+* `pyp "slash[1:3]" ==> array of fields 1 and 2 of string split on '/'`
+* `pyp "s[1:3]|s"  ==> string of above joined with '/'`
