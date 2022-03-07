@@ -2,7 +2,7 @@
 
 ![pyp logo](https://opensource.imageworks.com/images/large/pyp.jpg)
 
-* [YouTube pyp tutorial from Sony Picture's Imageworks](https://www.youtube.com/watch?v=eWtVWF0JSJA)
+* [Official pyp tutorial from Sony Picture's Imageworks](https://www.youtube.com/watch?v=eWtVWF0JSJA)
 
 * [Great pyp tutorial from Montreal Python Group](https://www.youtube.com/watch?v=bXH7ppWSTDo)
 
