@@ -251,91 +251,91 @@ break out complex intermediate steps into macros. macros can be run at point in 
 If you find yourself shelling out constantly to particular commands, it might be worth adding python methods to the PypCustom.py config, especially if you are at a large facility.
 
 ## HERE ARE THE BUILT IN VARIABLES:
-* p line-by-line std-in variable. p represents whatever was evaluated to before the previous pipe (|).
-* pp  python list of ALL std-in input. In-place methods like sort() will work as well as list methods like sorted(LIST)|
-* sp  line-by-line input second stream input, like p, but from all non-flag arguments AFTER pyp command: pyp "p, sp" SP1 SP2 SP3 ...| 
-* spp python list of ALL second stream list input. Modifications of this list will be picked up with future references to sp |
-* fp line-by-line file input using --text_file TEXT_FILE. fp on the first line of output is the first line of the text file| 
-* fpp python list of ALL text file input. Modifications of this list will be picked up with future references to fp |
-* original original line by line input to pyp 
-* o same as original
-* sp  second steam line input, just like p, but from all non-flag arguments AFTER pyp
-* quote  a literal " (double quotes can't be used in a pyp expression)|
-* paran a literal ' 
-* dollar a literal $ 
-* n line counter (1st line is 0, 2nd line is 1,...use the form "(n+3)" to modify this value. 
-* nk  n + 1000 
-* date date and time. Returns the current datetime.datetime.now() object.
-* pwd | present working directory | 
-* history | history array of all previous results: so pyp "a|u|s|i|h[-3]" shows eval of s | |
-* h same as history
-* letters abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 
-* digits 0123456789 
-* punctuation  !"#$%&'()*+,-./:;<=>?@[\]^_{|}~` |
+* `p` line-by-line std-in variable. p represents whatever was evaluated to before the previous pipe (|).
+* `pp`  python list of ALL std-in input. In-place methods like sort() will work as well as list methods like sorted(LIST)|
+* `sp`  line-by-line input second stream input, like p, but from all non-flag arguments AFTER pyp command: pyp "p, sp" SP1 SP2 SP3 ...| 
+* `spp` python list of ALL second stream list input. Modifications of this list will be picked up with future references to sp |
+* `fp` line-by-line file input using --text_file TEXT_FILE. fp on the first line of output is the first line of the text file| 
+* `fpp` python list of ALL text file input. Modifications of this list will be picked up with future references to fp |
+* `original` original line by line input to pyp 
+* `o` same as original
+* `sp`  second steam line input, just like p, but from all non-flag arguments AFTER pyp
+* `quote`  a literal " (double quotes can't be used in a pyp expression)|
+* `paran` a literal ' 
+* `dollar` a literal $ 
+* `n` line counter (1st line is 0, 2nd line is 1,...use the form "(n+3)" to modify this value. 
+* `nk`  n + 1000 
+* `date` date and time. Returns the current datetime.datetime.now() object.
+* `pwd` | present working directory | 
+* `history` | history array of all previous results: so pyp "a|u|s|i|h[-3]" shows eval of s 
+* `h` same as history
+* `letters` abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 
+* `digits` 0123456789 
+* `punctuation`  !"#$%&'()*+,-./:;<=>?@[\]^_{|}~` |
 
 ## SPLIT OR JOIN VARIABLES BASED ON p BEING A STRING OR LIST
-*  s OR slash p split/joined on "/" 
-*  d OR dot p split/joined on "." 
-*  w OR whitespace p split on whitespace (on spaces,tabs,etc), joined on spaces
-*  u OR underscore  p split/joined on '_' 
-*  c OR colon p split/joined on ':' 
-*  mm OR comma p split/joined on ',' 
-*  m OR minus p split/joined on '-' 
-*  a OR all p split on [' '-_=$...] (on "All" metacharacters)
+*  `s` OR `slash` p split/joined on "/" 
+*  `d` OR `dot` p split/joined on "." 
+*  `w` OR `whitespace` p split on whitespace (on spaces,tabs,etc), joined on spaces
+*  `u` OR `underscore`  p split/joined on '_' 
+*  `c` OR `colon` p split/joined on ':' 
+*  `mm` OR `comma` p split/joined on ',' 
+*  `m` OR `minus` p split/joined on '-' 
+*  `a` OR `all` p split on [' '-_=$...] (on "All" metacharacters)
 
 Also, the ORIGINAL INPUT line is split on delimiters as above, but stored in os,od,oa,ou,ol,om and oe
 
 ## HERE ARE THE BUILT IN FUNCTIONS AND ATTRIBUTES:
 ### p STRING (all STRING methods like p.replace(STRING1,STRING2) work
-p.dir path DIRECTORY
-p.file  path FILE 
-p.ext path EXTENSION 
+* `p.dir` path DIRECTORY
+* `p.file`  path FILE 
+* `p.ext` path EXTENSION 
 
-p.trim() removes last file or directory from path from p p.clean(DELIM)|replaces "bad" metacharacters with underscores or DELIM 
-p.kill(STR1,STR2,..) removes all STR* from p 
-p.letters() returns array of contiguous letters in p 
-p.digits() returns array of contiguous numbers in p. 
-p.punctuation() returns array of contiguous punctuation in p 
-p.re(REGEX) returns portion of string that matches REGEX regular expression. works great with p.replace(p.re(REGEX),STR 
+* `p.trim()` removes last file or directory from path from p p.clean(DELIM)|replaces "bad" metacharacters with underscores or DELIM
+* `p.kill(STR1,STR2,..)` removes all STR* from p 
+* `p.letters()` returns array of contiguous letters in p 
+* `p.digits()` returns array of contiguous numbers in p. 
+* `p.punctuation()` returns array of contiguous punctuation in p 
+* `p.re(REGEX)` returns portion of string that matches REGEX regular expression. works great with p.replace(p.re(REGEX),STR 
 
 ### pp LIST (all LIST methods like pp.sort(), pp[-1], and pp.reverse() work
-pp.delimit(DELIM) split input on delimiter instead of newlines pp.divide(N) | consolidates N consecutive lines to 1 line. 
-pp.before(STRING, N) searches for STRING, colsolidates N lines BEFORE it to the same line. Default is 1
-pp.after(STRING, N) searches for STRING, colsolidates N lines AFTER it to same line. Default is 1.
-pp.matrix(STRING, N) returns pp.before(STRING, N) and pp.after(STRING, N). Default is 1. 
+* `pp.delimit(DELIM)` split input on delimiter instead of newlines pp.divide(N) | consolidates N consecutive lines to 1 line. 
+* `pp.before(STRING, N)` searches for STRING, colsolidates N lines BEFORE it to the same line. Default is 1
+* `pp.after(STRING, N)` searches for STRING, colsolidates N lines AFTER it to same line. Default is 1.
+* `pp.matrix(STRING, N)` returns pp.before(STRING, N) and pp.after(STRING, N). Default is 1. 
 
-pp.uniq() returns only unique elements
-pp.unlist() breaks up ALL arrays up into seperate single lines
-pp.oneline() combines all list elements to one line with spaces
+* `pp.uniq()` returns only unique elements
+* `pp.unlist()` breaks up ALL arrays up into seperate single lines
+* `pp.oneline()` combines all list elements to one line with spaces
 
 ## NATIVE PYP FUNCTIONS
-keep(STR1,STR2,...) keep all lines that have at least one STRING in them
-k(STR1,STR2,...) shortcut for keep(STR1,STR2,...) 
-lose(STR1,STR2,...) lose all lines that have at least one STRING in them 
-l(STR1,STR2,...) shortcut for lose(STR1,STR2,...) 
+* `keep(STR1,STR2,...)` keep all lines that have at least one STRING in them
+* `k(STR1,STR2,...)` shortcut for keep(STR1,STR2,...) 
+* `lose(STR1,STR2,...) `lose all lines that have at least one STRING in them 
+* `l(STR1,STR2,...)` shortcut for lose(STR1,STR2,...) 
 
-rekeep(REGEX) keep all lines that match REGEX regular expression
-rek(REGEX) shortcut for rekeep(REGEX) 
-relose(REGEX) lose all lines that match REGEX regular expression
-rel(REGEX) shortcut for relose(REGEX) 
+* `rekeep(REGEX) `keep all lines that match REGEX regular expression
+* `rek(REGEX)` shortcut for rekeep(REGEX) 
+* `relose(REGEX)` lose all lines that match REGEX regular expression
+* `rel(REGEX)` shortcut for relose(REGEX) 
 
-shell(SCRIPT) shell('stat '+p) returns output of $script
-shelld(SCRIPT,DELIM) shelld('stat '+p) | returns output of $script in dictionary key/value seperated on ':' or delimeter
-env(ENVIROMENT_VAR) returns value of evironment variable using os.environ.get()
-glob(PATH) returns globed files/directories at PATH. Make sure to use '*' wildcard
+* `shell(SCRIPT)` shell('stat '+p) returns output of $script
+* `shelld(SCRIPT,DELIM)` shelld('stat '+p) | returns output of $script in dictionary key/value seperated on ':' or delimeter
+* `env(ENVIROMENT_VAR)` returns value of evironment variable using os.environ.get()
+* `glob(PATH)` returns globed files/directories at PATH. Make sure to use '*' wildcard
 
 ##CUSTOM METHODS
 pyed pyper relies on overloading the standard python string and list objects with it's own custom methods. If you'd like to try writing your own methods either to simplify a common task or integrate custom functions using a propietary API, it's straightforward to do. You'll have to setup a config file first:
 
-pyp --unmodified_config > PypCustom.py
+`pyp --unmodified_config > PypCustom.py`
 
-sudo chmod 666 PypCustom.py
+`sudo chmod 777 PypCustom.py`
 
 There are example functions for string, list, powerpipe, and generic methods. to get you started. When pyp runs, it looks for this text file and automatically loads any found functions, overloading them into the appropriate objects. You can then using your custom methods just like any other pyp function.
 
 SIMPLE EXAMPLES:
-pyp "'foo ' + p"  ==> "foo" + current line
-pyp "p.replace('x','y') | p + o" ==> current line w/replacement + original line 
-pyp "p.split(':')[0]" ==> first field of string split on ':'
-pyp "slash[1:3]" ==> array of fields 1 and 2 of string split on '/'
-pyp "s[1:3]|s"  ==> string of above joined with '/'
+`pyp "'foo ' + p"  ==> "foo" + current line`
+`pyp "p.replace('x','y') | p + o" ==> current line w/replacement + original line `
+`pyp "p.split(':')[0]" ==> first field of string split on ':'`
+`pyp "slash[1:3]" ==> array of fields 1 and 2 of string split on '/'`
+`pyp "s[1:3]|s"  ==> string of above joined with '/'`
