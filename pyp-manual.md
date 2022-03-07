@@ -251,37 +251,37 @@ break out complex intermediate steps into macros. macros can be run at point in 
 If you find yourself shelling out constantly to particular commands, it might be worth adding python methods to the PypCustom.py config, especially if you are at a large facility.
 
 ## HERE ARE THE BUILT IN VARIABLES:
-> p line-by-line std-in variable. p represents whatever was evaluated to before the previous pipe (|).
-> pp  python list of ALL std-in input. In-place methods like sort() will work as well as list methods like sorted(LIST)|
-> sp  line-by-line input second stream input, like p, but from all non-flag arguments AFTER pyp command: pyp "p, sp" SP1 SP2 SP3 ...| 
-> spp python list of ALL second stream list input. Modifications of this list will be picked up with future references to sp |
-> fp line-by-line file input using --text_file TEXT_FILE. fp on the first line of output is the first line of the text file| 
-> fpp python list of ALL text file input. Modifications of this list will be picked up with future references to fp |
-> original original line by line input to pyp 
-> o same as original
-> sp  second steam line input, just like p, but from all non-flag arguments AFTER pyp
-> quote  a literal " (double quotes can't be used in a pyp expression)|
-> paran a literal ' 
-> dollar a literal $ 
-> n line counter (1st line is 0, 2nd line is 1,...use the form "(n+3)" to modify this value. 
-> nk  n + 1000 
-> date date and time. Returns the current datetime.datetime.now() object.
-> pwd | present working directory | 
-> history | history array of all previous results: so pyp "a|u|s|i|h[-3]" shows eval of s | |
-> h same as history
-> letters abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 
-> digits 0123456789 
-> punctuation  !"#$%&'()*+,-./:;<=>?@[\]^_{|}~` |
+* p line-by-line std-in variable. p represents whatever was evaluated to before the previous pipe (|).
+* pp  python list of ALL std-in input. In-place methods like sort() will work as well as list methods like sorted(LIST)|
+* sp  line-by-line input second stream input, like p, but from all non-flag arguments AFTER pyp command: pyp "p, sp" SP1 SP2 SP3 ...| 
+* spp python list of ALL second stream list input. Modifications of this list will be picked up with future references to sp |
+* fp line-by-line file input using --text_file TEXT_FILE. fp on the first line of output is the first line of the text file| 
+* fpp python list of ALL text file input. Modifications of this list will be picked up with future references to fp |
+* original original line by line input to pyp 
+* o same as original
+* sp  second steam line input, just like p, but from all non-flag arguments AFTER pyp
+* quote  a literal " (double quotes can't be used in a pyp expression)|
+* paran a literal ' 
+* dollar a literal $ 
+* n line counter (1st line is 0, 2nd line is 1,...use the form "(n+3)" to modify this value. 
+* nk  n + 1000 
+* date date and time. Returns the current datetime.datetime.now() object.
+* pwd | present working directory | 
+* history | history array of all previous results: so pyp "a|u|s|i|h[-3]" shows eval of s | |
+* h same as history
+* letters abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 
+* digits 0123456789 
+* punctuation  !"#$%&'()*+,-./:;<=>?@[\]^_{|}~` |
 
-> SPLIT OR JOIN VARIABLES BASED ON p BEING A STRING OR LIST
-> s OR slash p split/joined on "/" 
-> d OR dot p split/joined on "." 
-> w OR whitespace p split on whitespace (on spaces,tabs,etc), joined on spaces
-> u OR underscore  p split/joined on '_' 
-> c OR colon p split/joined on ':' 
-> mm OR comma p split/joined on ',' 
-> m OR minus p split/joined on '-' 
-> a OR all p split on [' '-_=$...] (on "All" metacharacters)
+## SPLIT OR JOIN VARIABLES BASED ON p BEING A STRING OR LIST
+*  s OR slash p split/joined on "/" 
+*  d OR dot p split/joined on "." 
+*  w OR whitespace p split on whitespace (on spaces,tabs,etc), joined on spaces
+*  u OR underscore  p split/joined on '_' 
+*  c OR colon p split/joined on ':' 
+*  mm OR comma p split/joined on ',' 
+*  m OR minus p split/joined on '-' 
+*  a OR all p split on [' '-_=$...] (on "All" metacharacters)
 
 Also, the ORIGINAL INPUT line is split on delimiters as above, but stored in os,od,oa,ou,ol,om and oe
 
